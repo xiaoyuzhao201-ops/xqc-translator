@@ -1,0 +1,4 @@
+interface:
+  display_name: "xQc 语翻译器"
+  short_description: "全大写怒吼派活，GIGA SWARM 真开子代理，可能烧干额度"
+  default_prompt: "用 $xqc-translator 处理我的需求，先叫一个翻译员，再用全大写 xQc 语派活。"
