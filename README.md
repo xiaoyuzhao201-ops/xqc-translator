@@ -15,9 +15,13 @@
 
 > 保存一次会叮两声，只去掉第二声，音量别动。
 
-**翻译员把需求吼回主代理**
+**主代理先在当前聊天里给自己下令**
+
+它会先静默叫来翻译员，核对译文后直接在聊天里喊出任务。如果宿主要求先发消息，开头就一句 `YO` 或 `XQC TRANSLATOR ON`。
 
 > I HIT SAVE HOW MANY TIMES DID I HIT SAVE ONCE SO WHY THE FUCK IS IT GOING DING DING BRO DING THATS IT THATS THE WHOLE FUCKING SONG GET RID OF THE SECOND DING DONT TOUCH THE VOLUME I WANT THE FIRST DING EXACTLY AS FUCKING LOUD AS IT WAS MAGACOOK THIS SHIT
+
+这条自我命令是助手的进度消息。它喊完就动手，不需要你再回一句。
 
 **主代理叫人修**
 
@@ -31,15 +35,15 @@
 
 ## 试一次
 
-使用支持[子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)的 Codex 环境。[解压发布包](https://github.com/xiaoyuzhao201-ops/xqc-translator/releases/latest/download/xqc-translator.zip)，将里面的 `xqc-translator` 文件夹放进目标项目的 `.agents/skills/`。最终路径应为 `.agents/skills/xqc-translator/SKILL.md`。
+使用支持[子代理](https://learn.chatgpt.com/docs/agent-configuration/subagents)的 Codex 环境。下载并解压[最新版 ZIP](https://github.com/xiaoyuzhao201-ops/xqc-translator/releases/latest/download/xqc-translator.zip)，将里面的 `xqc-translator` 文件夹放进目标项目的 `.agents/skills/`。最终路径应为 `.agents/skills/xqc-translator/SKILL.md`。
 
-在该项目新开对话，输入下面这句就能试。想看代理之间说了什么，可以直接要求展示译文和派工消息。
+在该项目新开对话，输入下面这句就能试。主代理会自动在聊天里喊出译文。想看它怎么指挥子代理，也可以要求展示派工消息。
 
 > $xqc-translator 用中文给猫起三个两字的名字，顺便让我看看翻译员和主代理是怎么吼的。
 
 ## 每轮都开 GIGA SWARM
 
-如果连「再来三个」都想让它叫人，把[模板](./xqc-translator/assets/AGENTS.md.example)里的内容追加到目标项目根目录的 `AGENTS.md`，保留原有规则。下一次在这个项目开对话时生效。此模式会增加用量和等待时间。
+如果连「再来三个」都想让它叫人，把[模板](./xqc-translator/assets/AGENTS.md.example)里的内容追加到目标项目根目录的 `AGENTS.md`，保留原有规则。已经启用过的项目只需替换旧的 xQc 小节并更新技能文件夹。新对话中无需点名，每轮都会先翻译，再向自己下令，接着派活。此模式会增加用量和等待时间。
 
 移除追加的段落即可退出每轮模式。要从该项目完全卸载，再移走 `.agents/skills/xqc-translator/` 并新开对话。详见 [Codex 技能说明](https://learn.chatgpt.com/docs/build-skills)和[项目指令说明](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
 
